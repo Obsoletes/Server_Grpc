@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package Server_Grpc;
+import "General.proto";
+import "google/protobuf/empty.proto";
+option csharp_namespace = "Server_Grpc";
+
+// DNSRecordType 定义了常见的 DNS 资源记录类型
+// 参考标准：RFC 1035
+enum DNSRecordType {
+  TYPE_UNKNOWN = 0;
+
+  // A 记录：将主机名映射到 IPv4 地址
+  TYPE_A = 1;
+
+  // NS 记录：指定该域名的权威域名服务器
+  TYPE_NS = 2;
+
+  // CNAME 记录：别名记录，将一个域名指向另一个域名
+  TYPE_CNAME = 5;
+
+  // SOA 记录：起始授权机构记录，包含区域的元数据（如序列号、刷新周期）
+  TYPE_SOA = 6;
+
+  // PTR 记录：反向解析记录，将 IP 地址映射回域名
+  TYPE_PTR = 12;
+
+  // MX 记录：邮件交换记录，指定接收电子邮件的服务器
+  TYPE_MX = 15;
+
+  // TXT 记录：文本记录，常用于 SPF、DKIM 等验证
+  TYPE_TXT = 16;
+
+  // AAAA 记录：将主机名映射到 IPv6 地址
+  TYPE_AAAA = 28;
+
+  // SRV 记录：服务记录，用于定义特定服务（如 LDAP、SIP）的端口和优先级
+  TYPE_SRV = 33;
+
+  // ANY：请求所有记录类型（仅用于查询）
+  TYPE_ANY = 255;
+}
+
+message DNSRecord {
+  // 域名，例如 "example.com"
+  string name = 1;
+
+  // 记录类型
+  DNSRecordType type = 2;
+
+  // 生存时间 (Time To Live)，通常以秒为单位
+  int32 ttl = 3;
+
+  // 记录的具体内容
+  // 如果是 A 记录，则是 IPv4 地址；如果是 CNAME，则是目标域名
+  string value = 4;
+
+  // 优先级 (Priority)，主要用于 MX 或 SRV 记录
+  // 对于不需要优先级的记录类型，该值通常设为 0
+  int32 priority = 5;
+}
+
+// 3. 定义一个响应消息，包含多条记录
+message DNSQueryRespond {
+  repeated DNSRecord records = 1;
+}
+
+// DNS 服务器
+service DNS {
+    // 查询 DNS 记录
+  rpc QueryRecord(google.protobuf.Empty) returns (DNSQueryRespond);
+}

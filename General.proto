@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package Server_Grpc;
+import "google/protobuf/empty.proto";
+option csharp_namespace = "Server_Grpc";
+
+// Server version information
+message VersionRespond {
+  string version = 1;
+}
+
+// Authentication scope information
+message AuthScopeRespond {
+  repeated string scope = 1;
+}
+
+// Base Server
+service General {
+  // Get server version
+  rpc Version(google.protobuf.Empty) returns (VersionRespond);
+  // Get authentication scope
+  rpc AuthScope(google.protobuf.Empty) returns (AuthScopeRespond);
+}
