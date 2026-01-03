@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package Server_Grpc;
-import "General.proto";
+import "./General.proto";
 import "google/protobuf/empty.proto";
 option csharp_namespace = "Server_Grpc";
 
